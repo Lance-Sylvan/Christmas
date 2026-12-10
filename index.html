@@ -1285,7 +1285,10 @@ Legal Terms
           if(u<1)break;
           job.at++;
         }
-        if(job.at===job.segments.length)inkJobs.delete(el);
+        if(job.at===job.segments.length){
+          inkJobs.delete(el);
+          if(el===fromFieldEl) launchFireworkShow();
+        }
       }
     }
 
@@ -1650,6 +1653,7 @@ Legal Terms
       }));
       const twinkle = new Float32Array(256);
       const bandLight = new Float32Array(128);
+      let branchGlow, branchGlowCtx;
       let width=0, height=0, ratio=1, sky, forestLayers, auroraSurface, raster, rasterCtx, frame, pixels, unit=1;
       let center=0, base=0, tree=1, sa=0, ca=1, pitch=.105, lowDetail=false;
       function skyLayer() {
@@ -1771,7 +1775,7 @@ Legal Terms
           }
           brush.putImageData(field,0,0);
         }
-        ctx.globalCompositeOperation='screen';ctx.globalAlpha=strength*.92;
+        ctx.globalCompositeOperation='screen';ctx.globalAlpha=strength*.37;
         const pan=Math.sin(turn*.7)*width*.015;
         ctx.drawImage(tile,-.03*width+pan,-height*.015,width*1.06,height*.55);
         ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
@@ -1784,6 +1788,9 @@ Legal Terms
         sky=skyLayer();forestLayers=[0,1,2].map(forestLayer);auroraSurface=makeAuroraSurface();
         unit=Math.max(160,Math.min(760,Math.ceil(Math.min(height*.71,width*1.02)*Math.min(ratio,1.42))));
         raster=makeCanvas(Math.ceil(unit*1.25)+3,Math.ceil(unit*1.35)+3);
+        branchGlow=makeCanvas(Math.ceil(raster.width/5),Math.ceil(raster.height/5));
+        branchGlowCtx=branchGlow.getContext('2d');
+        branchGlowCtx.imageSmoothingQuality='high';
         rasterCtx=raster.getContext('2d');frame=rasterCtx.createImageData(raster.width,raster.height);pixels=frame.data;
       }
       function place(mix,cardWidth,cardHeight,cardGap,time,pan) {
@@ -2013,7 +2020,7 @@ Legal Terms
           const ix=Math.floor(x),iy=Math.floor(y);
           if(ix<0||ix>=raster.width-1||iy<0||iy>=raster.height-1)continue;
           const near=clamp01(.5+z/(.02+.80*clamp01(p.y)));
-          const light=.28+.77*near*(.54+.46*near);
+          const light=(.68+1.35*near*(.54+.46*near))*(1+.21*p.y);
           const band=Math.max(0,Math.min(127,Math.floor(p.y*127)));
           const energy=(lowDetail?128:171)*twinkle[p.phase]*p.tipLight*mass*bandLight[band]*
             (light*(1-heat)+heat*(.83+.30*near));
@@ -2027,8 +2034,18 @@ Legal Terms
         }
         rasterCtx.putImageData(frame,0,0);
         ctx.globalAlpha=1;
-        ctx.drawImage(raster,center-tree*raster.width/(2*unit),base-tree*1.255,
-          tree*raster.width/unit,tree*raster.height/unit);
+        const w=tree*raster.width/unit, h=tree*raster.height/unit;
+        const left=center-w/2, top=base-tree*1.255;
+        ctx.drawImage(raster,left,top,w,h);
+        // Sample light from the rotating branches themselves so gaps and branch tips remain visible.
+        const glowStrength=.54*smooth(SHOW.crown+.75,SHOW.landing,time);
+        if(glowStrength>0){
+          branchGlowCtx.clearRect(0,0,branchGlow.width,branchGlow.height);
+          branchGlowCtx.drawImage(raster,0,0,branchGlow.width,branchGlow.height);
+          ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=glowStrength;
+          ctx.drawImage(branchGlow,left,top,w,h);
+          ctx.restore();
+        }
         crownTrails(time);
       }
       function drawBulbs(veil,world,front) {
@@ -2040,7 +2057,7 @@ Legal Terms
           if((q.z>=0)!==front)continue;
           const radius=tree*b.size*(front?.85:.73);
           const pulse=.90+.10*Math.sin(b.phase+world*1.42), alpha=power*(front ? .96 : .33);
-          glow(sprites[b.color],q.x,q.y,radius*3.15,alpha*.80*pulse);
+          glow(sprites[b.color],q.x,q.y,radius*3.65,alpha*.96*pulse);
           ctx.globalCompositeOperation='source-over';ctx.globalAlpha=alpha;
           ctx.fillStyle=colors[b.color];ctx.beginPath();ctx.arc(q.x,q.y,radius*.70,0,TAU);ctx.fill();
           ctx.fillStyle='#fffbf1';ctx.globalAlpha=alpha*pulse;
