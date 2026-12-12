@@ -3,8 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#060f20">
   <title>雪落成书 · Merry Christmas</title>
   <style>
+    :root { color-scheme:only dark; background-color:#060f20; }
     * {
       box-sizing: border-box;
       margin: 0;
@@ -18,7 +21,7 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: linear-gradient(to bottom, #02050c 0%, #060f20 30%, #102544 47%, #1c3a63 53%, #090e18 58%, #04060b 100%);
+      background: #060f20 linear-gradient(to bottom, #02050c 0%, #060f20 30%, #102544 47%, #1c3a63 53%, #090e18 58%, #04060b 100%);
       font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
       color: #fff;
       touch-action: none;
@@ -34,27 +37,20 @@
     }
 
     .scene-stage {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      will-change: transform;
-    }
-
-    #fireworkCanvas {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-      z-index: 4;
-      display: block;
-      pointer-events: none;
+      overflow: hidden;
+      background-color:#060f20;
     }
+
+    #winterCanvas { background:#060f20; }
+    .scene-stage { contain:layout paint; }
 
     /* 顶部八音盒音乐开关 */
     .music-btn {
-      position: fixed;
+      position: absolute;
       top: 18px;
       right: 18px;
       z-index: 35;
@@ -63,8 +59,6 @@
       border-radius: 50%;
       border: 1px solid rgba(255, 224, 150, 0.45);
       background: rgba(10, 16, 30, 0.52);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
       color: #ffe3a3;
       font-size: 20px;
       display: flex;
@@ -99,7 +93,7 @@
     }
 
     .audio-hint {
-      position: fixed;
+      position: absolute;
       top: 24px;
       right: 72px;
       z-index: 35;
@@ -107,8 +101,6 @@
       border-radius: 999px;
       background: rgba(10, 16, 30, 0.72);
       border: 1px solid rgba(255, 224, 150, 0.35);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
       font-size: 12px;
       color: #ffecb8;
       pointer-events: none;
@@ -129,7 +121,7 @@
 
     /* 初始空夜空引导（无圣诞树、无方框） */
     .swipe-guide {
-      position: fixed;
+      position: absolute;
       left: 50%;
       top: 50%;
       transform: translate(-50%, -50%);
@@ -173,7 +165,7 @@
 
     /* 树顶绽放高潮时浮现的夜空发光大字 */
     .cinema-title {
-      position: fixed;
+      position: absolute;
       top: clamp(20px, 4.8vh, 46px);
       left: 50%;
       transform: translate(-50%, 16px) scale(0.94);
@@ -239,12 +231,12 @@
 
     /* 落幕后弹出的祝福卡片（与 3D 圣诞树分区域排布，绝不遮挡） */
     .card-wrapper {
-      position: fixed;
+      position: absolute;
       z-index: 20;
       top: 52%;
       right: clamp(24px, 6vw, 76px);
       width: min(39vw, 385px);
-      transform: translate3d(56px, -50%, 0) scale(0.92);
+      transform: translate(56px, -50%) scale(0.92);
       opacity: 0;
       pointer-events: none;
       transition:
@@ -254,7 +246,7 @@
 
     .card-wrapper.revealed {
       opacity: 1;
-      transform: translate3d(0, -50%, 0) scale(1);
+      transform: translate(0, -50%) scale(1);
       pointer-events: auto;
     }
 
@@ -263,8 +255,6 @@
       width: 100%;
       padding: 26px 24px 22px;
       background: linear-gradient(155deg, rgba(255, 255, 255, 0.12) 0%, rgba(10, 18, 36, 0.62) 100%);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
       border-radius: 24px;
       border: 1px solid rgba(255, 220, 130, 0.42);
       box-shadow:
@@ -411,11 +401,11 @@
         left: 50%;
         right: auto;
         width: min(92vw, 400px);
-        transform: translate3d(-50%, 44px, 0) scale(0.94);
+        transform: translate(-50%, 44px) scale(0.94);
       }
 
       .card-wrapper.revealed {
-        transform: translate3d(-50%, 0, 0) scale(1);
+        transform: translate(-50%, 0) scale(1);
       }
 
       .card-container {
@@ -464,7 +454,7 @@
 
     /* 底部极简自定义设置入口 */
     .settings-btn {
-      position: fixed;
+      position: absolute;
       right: 18px;
       bottom: 16px;
       z-index: 35;
@@ -475,8 +465,6 @@
       border-radius: 999px;
       border: 1px solid rgba(255, 224, 150, 0.30);
       background: rgba(10, 16, 30, 0.50);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
       color: rgba(255, 236, 184, 0.85);
       font-size: 12px;
       letter-spacing: 0.6px;
@@ -494,7 +482,7 @@
 
     /* 自定义设置弹窗遮罩与面板 */
     .settings-modal {
-      position: fixed;
+      position: absolute;
       inset: 0;
       z-index: 60;
       display: flex;
@@ -502,8 +490,6 @@
       justify-content: center;
       padding: 18px;
       background: rgba(4, 8, 18, 0.66);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.28s ease;
@@ -670,7 +656,7 @@
 
     /* 页内轻提示 Toast */
     .toast-msg {
-      position: fixed;
+      position: absolute;
       left: 50%;
       bottom: 66px;
       transform: translate(-50%, 16px);
@@ -833,6 +819,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     .music-btn { top:max(14px,env(safe-area-inset-top)); }
     #settingsBtn, #musicToggle { border-color:#cdbb9d66; }
     #cardWrapper[aria-hidden="true"] { visibility:hidden; }
+    #musicToggle, #settingsBtn, #audioHint {
+      backdrop-filter:none; -webkit-backdrop-filter:none;
+    }
     #sceneStage canvas { -webkit-user-select:none; user-select:none; }
     @media(max-width:767px) {
       .settings-btn { bottom:auto; top:max(15px,env(safe-area-inset-top)); left:max(13px,env(safe-area-inset-left)); right:auto; }
@@ -914,13 +903,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     body:not(.awaiting-swipe) #settingsBtn { animation:enterTools .7s ease-out both; }
     @keyframes enterTools { 0%,28% { opacity:0; } 100% { opacity:1; } }
     @media(max-width:767px) { #audioHint.visible { display:block; top:max(65px,calc(env(safe-area-inset-top) + 54px)); right:12px; } }
+    /* 页面保持深色底，关闭全屏背板滤镜与无关的合成层。 */
+    .cinema-title[aria-hidden="true"] { visibility:hidden; }
+    .cinema-title .cinema-main, .cinema-title.show-center .cinema-main { filter:none; }
+    #musicToggle .music-icon { animation:none; }
+    #openSurprise, #swipeGuide { touch-action:none; }
+    .card-container { background:linear-gradient(145deg,rgba(37,53,75,.90),rgba(10,21,36,.94)); }
   </style>
 </head>
 <body class="awaiting-swipe">
 
   <div id="sceneStage" class="scene-stage">
     <canvas id="winterCanvas" tabindex="0" role="img" aria-label="雪夜中的粒子圣诞树"></canvas>
-    <canvas id="fireworkCanvas" aria-hidden="true"></canvas>
   </div>
 
 
@@ -1416,7 +1410,7 @@ Legal Terms
       });
     }
     function finishAudioGesture(event) {
-      if (requested && !musicButton.contains(event.target)) unlockAndPlayMusic();
+      if (requested && !isControl(event.target)) unlockAndPlayMusic();
     }
     window.addEventListener('touchend', finishAudioGesture, { passive: true });
     window.addEventListener('pointerup', finishAudioGesture, { passive: true });
@@ -1458,7 +1452,7 @@ Legal Terms
       };
     }
     function createWinterScene(canvas, makeCanvas) {
-      const ctx = canvas.getContext('2d', { alpha: false });
+      const ctx = canvas.getContext('2d', {alpha:false,willReadFrequently:true});
       const rand = seededRandom(241226);
       const between = (lo, hi) => lerp(lo, hi, rand());
       const range = (count, make) => Array.from({ length: count }, (_, i) => make(i));
@@ -1508,7 +1502,7 @@ Legal Terms
         }
       }
       for (let i=0; i<540; i++) {
-        const u = i/539, r = .008+.428*(1-u)**.95;
+        const u = i/539, r = .45*(1-u)**.90;
         const a = -1.1+TAU*(3.12*u+.024*Math.sin(9*u))+between(-.023,.023);
         thread.push({ x:r*Math.cos(a), z:r*Math.sin(a), y:1-u+between(-.003,.003),
           u, size:between(.0010,.0024), phase:rand()*TAU });
@@ -1546,6 +1540,16 @@ Legal Terms
           sparkTrails[Math.floor(burstRandom()*6)].push(p);
         }
       }
+      // 落定的松针不再读取飞行属性。常用坐标和光照参数连续存放。
+      const fixed=new Float32Array(particles.length*10);
+      for(let j=0;j<particles.length;j++){
+        const p=particles[j],i=j*10;
+        fixed[i]=p.x;fixed[i+1]=p.y-.55;fixed[i+2]=p.z;
+        fixed[i+3]=1/(.02+.8*clamp01(p.y));
+        fixed[i+4]=p.tipLight*(1+.21*p.y);
+        fixed[i+5]=p.phase;fixed[i+6]=Math.floor(clamp01(p.y)*127);
+        fixed[i+7]=p.r*1.07;fixed[i+8]=p.g*1.045;fixed[i+9]=p.b;
+      }
       const frontPoint={x:0,y:0,z:0,u:0}, tailPoint={x:0,y:0,z:0,u:0};
       function emberPosition(p,age,out){
         // 先向外高速喷射，继而空气阻力减小横向动量，重力使轨迹向下弯。
@@ -1564,11 +1568,10 @@ Legal Terms
         const age=time-SHOW.crown;
         if(age<=0 || age>span*1.1)return;
         ctx.save();ctx.globalCompositeOperation='lighter';ctx.lineCap='round';
-        const palette=['#e59b61','#f7ac65','#ffd390','#ffca83','#ffe3ba','#fff2d0'];
+        const palette=[[229,155,97],[247,172,101],[255,211,144],[255,202,131],[255,227,186],[255,242,208]];
         for(let i=0;i<sparkTrails.length;i++){
           const group=sparkTrails[i];
-          ctx.strokeStyle=palette[i];ctx.lineWidth=Math.max(.58,tree*(.0013+i*.00015));
-          ctx.globalAlpha=.31+i*.073;ctx.beginPath();
+          const rgb=palette[i],weight=(.31+i*.073)*Math.max(.58,tree*(.0013+i*.00015));
           for(let n=0;n<group.length;n+=(lowDetail?2:1)){
             const p=group[n], elapsed=age-p.ignition;
             if(elapsed<=0||elapsed>=p.travel)continue;
@@ -1578,11 +1581,10 @@ Legal Terms
             emberPosition(p,age,frontPoint);emberPosition(p,age-tail,tailPoint);
             const a=projectPoint(tailPoint.x,tailPoint.y,tailPoint.z);
             const b=projectPoint(frontPoint.x,frontPoint.y,frontPoint.z);
-            ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
+            rainLight.line(a.x,a.y,b.x,b.y,weight,rgb[0],rgb[1],rgb[2]);
           }
-          ctx.stroke();
         }
-        const core=Math.exp(-age*7.1);
+        const core=smooth(0,.055,age)*Math.exp(-age*5.9);
         if(core>.018){
           const tip=projectPoint(0,0,0);
           glow(sprites[0],tip.x,tip.y,tree*(.039+.105*core),core*.95);
@@ -1623,6 +1625,7 @@ Legal Terms
       // 每道流束内的颗粒有独立速度与释放时刻，落到雪面后沿原方向轻轻溅开。
       const fallRand=seededRandom(91843);
       const rainPalette=['#d78b4d','#f6ab66','#ffc17d','#ffd297','#ffe4b9','#fff1d2'];
+      const rainRGB=rainPalette.map(c=>c.slice(1).match(/../g).map(v=>parseInt(v,16)));
       const champagneGlow=makeGlow('255,174,91');
       const rainBands=Array.from({length:rainPalette.length},()=>[]);
       for(let lane=0;lane<89;lane++){
@@ -1642,8 +1645,24 @@ Legal Terms
           });
         }
       }
-      const crownRing = range(2200, () => ({ angle:rand()*TAU, drift:between(-.022,.022),
-        offset:rand(), lift:between(-.012,.012), light:between(.25,1) }));
+      // 共用一处爆点。银丝沿着主流舒展，较轻的星屑离开光带后缓缓飘落。
+      const spray=range(2200,i=>{
+        const group=Math.floor(i/10), grain=i%10;
+        const az=(group+.32*Math.sin(group*28.1))*TAU/220+(rand()-.5)*.061;
+        const drift=rand()-.5, scatter=rand(), altitude=rand()-.5, light=rand();
+        const silk=grain<6, fleck=grain>=8;
+        const speedRange=silk ? .058 : fleck ? .40 : .16;
+        return {
+          index:i,grain, silk, fleck, light, phase:TAU*scatter+group,
+          a:az+.39*Math.cos(az), drift,
+          release:.092*scatter**2+.018*(1+Math.sin(group)),
+          speed:1+.017*Math.sin(group*1.91)+speedRange*drift,
+          rise:altitude*(silk ? .025 : fleck ? .12 : .052),
+          swirl:(grain%2===0 ? 1 : -1)*(.73+.28*Math.sin(group*27.4+grain*6.04)+.24*drift),
+          life:1.41+.42*light+.23*scatter+(fleck ? .19 : 0),
+          tail:silk ? .028+.084*light*light : fleck ? .006 : .015+.017*light
+        };
+      });
       const embers = range(760, () => ({ a:rand()*TAU, r:between(.14,.56), phase:rand()*TAU,
         size:between(.0008,.0027), alpha:between(.16,.85) }));
       // 远处的雪细小而慢。近景的雪以更大的尺寸、更快的速度穿过画面。
@@ -1716,22 +1735,25 @@ Legal Terms
           fade.addColorStop(0,'rgba(8,13,23,0)');fade.addColorStop(1,'#080d17');
           brush.fillStyle=fade;brush.fillRect(0,bandHeight*.57,period,bandHeight*.43+1);
         }
-        return {surface,period,top,bandHeight};
+        const tex=makeCanvas(Math.round(period*ratio),Math.round(bandHeight*ratio));
+        tex.getContext('2d').drawImage(surface,0,0,tex.width,tex.height);
+        return {surface:tex,period:tex.width,top,bandHeight};
+
       }
       function drawForest(world,turn,tilt) {
         ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
+        ctx.setTransform(1,0,0,1,0,0);
         for(let i=0;i<forestLayers.length;i++){
           const f=forestLayers[i];
           const horizontal=world*height*(.004+.006*i)+height*Math.sin(turn*.72)*(.018+.026*i);
-          const offset=((horizontal%f.period)+f.period)%f.period;
-          const y=f.top+tilt*height*(.025+.033*i);
-          for(let x=-offset;x<width;x+=f.period){
-            ctx.drawImage(f.surface,x,y,f.period+.4,f.bandHeight);
-          }
+          const offset=((Math.round(horizontal*ratio)%f.period)+f.period)%f.period;
+          const y=Math.round((f.top+tilt*height*(.025+.033*i))*ratio);
+          for(let x=-offset;x<canvas.width;x+=f.period)ctx.drawImage(f.surface,x,y);
           if(i===2){
-            ctx.fillStyle='#080d17';ctx.fillRect(0,y+f.bandHeight-.5,width,height-y-f.bandHeight+1);
+            ctx.fillStyle='#080d17';ctx.fillRect(0,y+f.surface.height-1,canvas.width,canvas.height-y-f.surface.height+1);
           }
         }
+        ctx.setTransform(ratio,0,0,ratio,0,0);
       }
 
       // 低分辨率的光幕保留柔边；每列的折痕、弧线与亮度沿不同相位传播。
@@ -1781,17 +1803,93 @@ Legal Terms
         ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
       }
 
+      // 同一块加色画布装下一整批火星。每帧只上传画面中实际用到的区域。
+      function lightLayer(w,h,shared) {
+        const surface=shared ? raster : makeCanvas(w,h), pen=surface.getContext('2d',{willReadFrequently:true});
+        const img=shared ? frame : pen.createImageData(w,h), data=img.data, pitch=w*4;
+        const lut=new Float32Array(256);
+        const stops=[[0,1],[.08,1],[.19,.75],[.34,.33],[.64,.07],[1,0]];
+        for(let i=0,j=1;i<256;i++){
+          const u=Math.sqrt(i/255);
+          while(u>stops[j][0])j++;
+          const a=stops[j-1],b=stops[j];
+          lut[i]=lerp(a[1],b[1],(u-a[0])/(b[0]-a[0]));
+        }
+        let originX,originY,scale,rows;
+        function begin(x,y,s,height){
+          originX=x;originY=y;scale=s;rows=Math.min(h,Math.ceil(height*s));
+          data.fill(0,0,pitch*rows);
+        }
+        function put(i,f,r,g,b){
+          data[i]+=r*f;data[i+1]+=g*f;data[i+2]+=b*f;data[i+3]=255;
+        }
+        function splat(x,y,r,g,b){
+          if(x<0 || y<0 || x>=w-1 || y>=rows-1)return;
+          const ix=x|0,iy=y|0, j=iy*pitch+ix*4;
+          const fx=x-ix,fy=y-iy;
+          put(j,(1-fx)*(1-fy),r,g,b); put(j+4,fx*(1-fy),r,g,b);
+          put(j+pitch,(1-fx)*fy,r,g,b); put(j+pitch+4,fx*fy,r,g,b);
+        }
+        function line(x,y,x2,y2,weight,r,g,b){
+          const dx=(x2-x)*scale,dy=(y2-y)*scale;
+          const d=Math.sqrt(dx*dx+dy*dy);
+          const steps=Math.max(1,Math.ceil(.84*d));
+          const power=weight*scale*Math.max(.5,d)/steps;
+          const ax=(x-originX)*scale-.5,ay=(y-originY)*scale-.5;
+          for(let k=.5;k<steps;k++){
+            const t=k/steps;
+            splat(ax+dx*t,ay+dy*t,r*power,g*power,b*power);
+          }
+        }
+        function spot(x,y,radius,a,r,g,b){
+          const cx=(x-originX)*scale-.5,cy=(y-originY)*scale-.5,rad=radius*scale;
+          if(rad<2.45){
+            const f=.38*rad*rad*a;
+            splat(cx,cy,f*r,f*g,f*b);
+            return;
+          }
+          const x0=Math.max(0,Math.ceil(cx-rad)),x1=Math.min(w-1,Math.floor(cx+rad));
+          const y0=Math.max(0,Math.ceil(cy-rad)),y1=Math.min(rows-1,Math.floor(cy+rad));
+          const inv=255/(rad*rad);
+          for(let j=y0;j<=y1;j++){
+            const dy=(j-cy)*(j-cy)*inv;
+            let offset=j*pitch+x0*4;
+            for(let i=x0;i<=x1;i++,offset+=4){
+              const l=(dy+(i-cx)*(i-cx)*inv)|0;
+              if(l<255 && lut[l]*a>.002)put(offset,lut[l]*a,r,g,b);
+            }
+          }
+        }
+        function dot(x,y,power,r,g,b) {
+          const f=power*scale*scale;
+          splat((x-originX)*scale-.5,(y-originY)*scale-.5,r*f,g*f,b*f);
+        }
+        function finish(){
+          if(rows<=0)return;
+          pen.putImageData(img,0,0,0,0,w,rows);
+          ctx.globalAlpha=1;
+          ctx.drawImage(surface,0,0,w,rows,originX,originY,w/scale,rows/scale);
+        }
+        return {begin,line,spot,dot,finish};
+      }
+      let haloLight,rainLight,haloScale,haloMist,haloDust;
       function resize(w,h,dpr) {
         width=Math.max(1,w);height=Math.max(1,h);lowDetail=width<640;
-        ratio=Math.min(1.65,Math.max(1,dpr||1));
+        ratio=Math.min(1.50,Math.max(1,dpr||1),Math.sqrt(1160000/(width*height)));
         canvas.width=Math.round(width*ratio);canvas.height=Math.round(height*ratio);
         sky=skyLayer();forestLayers=[0,1,2].map(forestLayer);auroraSurface=makeAuroraSurface();
-        unit=Math.max(160,Math.min(760,Math.ceil(Math.min(height*.71,width*1.02)*Math.min(ratio,1.42))));
+        unit=Math.max(160,Math.min(760,Math.ceil(Math.min(height*.71,width*1.02)*Math.min(dpr||1,1.42))));
         raster=makeCanvas(Math.ceil(unit*1.25)+3,Math.ceil(unit*1.35)+3);
+        haloScale=Math.min(1.29,ratio,1320/width);
+        haloLight=lightLayer(Math.ceil(width*haloScale),Math.ceil(height*.89*haloScale));
+        haloMist=lightLayer(Math.ceil(width*haloScale/10),Math.ceil(height*haloScale/10));
+        haloDust=lightLayer(Math.ceil(width*haloScale/3.4),Math.ceil(height*haloScale/3.4));
+
         branchGlow=makeCanvas(Math.ceil(raster.width/5),Math.ceil(raster.height/5));
-        branchGlowCtx=branchGlow.getContext('2d');
-        branchGlowCtx.imageSmoothingQuality='high';
-        rasterCtx=raster.getContext('2d');frame=rasterCtx.createImageData(raster.width,raster.height);pixels=frame.data;
+        branchGlowCtx=branchGlow.getContext('2d',{willReadFrequently:true});
+        branchGlowCtx.imageSmoothingQuality='low';
+        rasterCtx=raster.getContext('2d',{willReadFrequently:true});frame=rasterCtx.createImageData(raster.width,raster.height);pixels=frame.data;
+        rainLight=lightLayer(raster.width,raster.height,true);
       }
       function place(mix,cardWidth,cardHeight,cardGap,time,pan) {
         const mobile=stackCard(width,height);
@@ -1806,12 +1904,12 @@ Legal Terms
         const endTop=mobile ? Math.max(33,(available-65-endSize)*.52) : (height-endSize*1.17)*.46;
         center=lerp(width*.5,endCenter,mix);tree=lerp(full,endSize,mix);
         base=lerp(top+full,endTop+endSize,mix);
-        // 推镜跟随上升光点，在两次爆点让出空间，完整树形始终留在画面内。
+        // 推镜跟随上升光点，在第一次爆点让出空间，完整树形始终留在画面内。
         if(time>=0 && mix<1){
           const impact=(t) => t<0 ? 0 : Math.exp(-3.9*t)*Math.sin(6.7*t);
           const lift=smooth(0,SHOW.crown,time)*(1-smooth(SHOW.crown,SHOW.landing,time));
           const climb=smooth(SHOW.spiral,SHOW.star,time)*(1-smooth(SHOW.star,SHOW.star+2.0,time));
-          const zoom=(1-mix)*(.138*lift+.124*climb-.100*impact(time-SHOW.crown)-.135*impact(time-SHOW.star));
+          const zoom=(1-mix)*(.138*lift+.124*climb-.100*impact(time-SHOW.crown));
           base+=tree*(.46*zoom+(lift+climb)*.018);
           tree*=1+zoom;
           center+=tree*(1-mix)*(.031*lift-.027*climb);
@@ -1987,25 +2085,48 @@ Legal Terms
       function drawNeedles(time,world,rise,veil) {
         const age=time-SHOW.crown;
         if(age<=0)return;
-        pixels.fill(0);
+        const w=tree*raster.width/unit, h=tree*raster.height/unit;
+        const left=center-w/2, top=base-tree*1.255;
+        rainLight.begin(left,top,unit/tree,h);
         const rowStride=raster.width*4;
         const originX=raster.width*.5, originY=.255*unit;
         const forming=age<span*1.1;
-        const beacon=smooth(SHOW.spiral,SHOW.star,time);
-        const climbing=time>=SHOW.spiral && time<=SHOW.star;
+        const beacon=climbProgress(clamp01((time-SHOW.spiral)/(SHOW.star-SHOW.spiral)));
+        const climbing=smooth(SHOW.spiral,SHOW.spiral+.15,time)*(1-smooth(SHOW.star,SHOW.star+.42,time));
         for(let band=0;band<128;band++){
           const y=band/127;
-          const chase=climbing?Math.max(0,1-Math.abs(1-y-beacon)/.095):0;
+          const chase=climbing*Math.max(0,1-Math.abs(1-y-beacon)/.095);
           const lightPass=.5+.5*Math.cos(y*11.5+world*2.12);
           bandLight[band]=.92+.16*lightPass+.70*chase*chase;
         }
         for(let j=0;j<256;j++)twinkle[j]=.82+.18*Math.sin(j*TAU/256+world*1.54);
-        for(const p of particles){
+        if(!forming){
+          const power=lowDetail?128:171,cY=originY+unit*.55;
+          const uCos=unit*ca,uSin=unit*sa,uPitch=unit*pitch;
+          const mX=raster.width-1,mY=raster.height-1;
+          for(let i=0;i<fixed.length;i+=10){
+            const px=fixed[i],pz=fixed[i+2],z=px*sa+pz*ca,k=1/(1-.21*z);
+            const x=originX+(px*uCos-pz*uSin)*k;
+            const y=cY+unit*fixed[i+1]*k+z*uPitch;
+            if(x<0 || y<0 || x>=mX || y>=mY)continue;
+            const ix=x|0,iy=y|0,near=clamp01(.5+z*fixed[i+3]);
+            const energy=power*twinkle[fixed[i+5]|0]*fixed[i+4]*bandLight[fixed[i+6]|0]*
+               (.68+1.35*near*(.54+.46*near));
+            const red=fixed[i+7],green=fixed[i+8],blue=fixed[i+9];
+            const fx=x-ix,fy=y-iy,offset=iy*rowStride+ix*4;
+            const upper=energy*(1-fy),lower=energy*fy;
+            addPixel(offset,upper*(1-fx),red,green,blue);
+            addPixel(offset+4,upper*fx,red,green,blue);
+            addPixel(offset+rowStride,lower*(1-fx),red,green,blue);
+            addPixel(offset+rowStride+4,lower*fx,red,green,blue);
+          }
+        }else for(const p of particles){
           let px=p.x, py=p.y, pz=p.z, heat=0, mass=1;
           if(forming){
             const elapsed=age-p.ignition;
             if(elapsed<=0)continue;
             if(elapsed<p.travel){
+              if(p.hot<.023 && elapsed<.78*p.travel)continue;
               emberPosition(p,age,frontPoint);
               const u=frontPoint.u;
               px=frontPoint.x;py=frontPoint.y;pz=frontPoint.z;
@@ -2032,21 +2153,27 @@ Legal Terms
           addPixel(offset+rowStride,energy*(1-fx)*fy,red,green,blue);
           addPixel(offset+rowStride+4,energy*fx*fy,red,green,blue);
         }
-        rasterCtx.putImageData(frame,0,0);
+        const shower=age<span*1.55;
+        if(shower){
+          crownTrails(time);
+          goldenFall(time);
+        }
+        const padX=shower ? 0 : Math.floor(.125*unit), padY=forming ? 0 : Math.floor(.191*unit);
+        const sw=raster.width-2*padX,sh=raster.height-padY;
+        rasterCtx.putImageData(frame,0,0,padX,padY,sw,sh);
         ctx.globalAlpha=1;
-        const w=tree*raster.width/unit, h=tree*raster.height/unit;
-        const left=center-w/2, top=base-tree*1.255;
-        ctx.drawImage(raster,left,top,w,h);
+        const x0=left+padX*tree/unit,y0=top+padY*tree/unit;
+        const dw=sw*tree/unit,dh=sh*tree/unit;
+        ctx.drawImage(raster,padX,padY,sw,sh,x0,y0,dw,dh);
         // Sample light from the rotating branches themselves so gaps and branch tips remain visible.
         const glowStrength=.54*smooth(SHOW.crown+.75,SHOW.landing,time);
         if(glowStrength>0){
           branchGlowCtx.clearRect(0,0,branchGlow.width,branchGlow.height);
-          branchGlowCtx.drawImage(raster,0,0,branchGlow.width,branchGlow.height);
+          branchGlowCtx.drawImage(raster,padX,padY,sw,sh,0,0,branchGlow.width,branchGlow.height);
           ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=glowStrength;
-          ctx.drawImage(branchGlow,left,top,w,h);
+          ctx.drawImage(branchGlow,x0,y0,dw,dh);
           ctx.restore();
         }
-        crownTrails(time);
       }
       function drawBulbs(veil,world,front) {
         if(veil<-.01)return;
@@ -2089,27 +2216,21 @@ Legal Terms
             ctx.drawImage(champagneGlow,q.x-w,q.y-h,w*2,h*2);
           }
         }
-        for(let band=0;band<rainBands.length;band++){
-          const list=rainBands[band];
-          ctx.strokeStyle=rainPalette[band];
-          ctx.lineWidth=Math.max(band>=4?.97:.81,tree*(band>=4?.00215:.00162));
-          // 两档深度、三档高度分批绘制，保留逐粒的亮度层次，手机同样沿真实轨迹运动。
-          for(let depth=0;depth<2;depth++){
-            for(let zone=0;zone<3;zone++){
-              let count=0;
-              ctx.beginPath();
-              for(let n=0;n<list.length;n+=stride){
+        if(fade>.001){
+
+          for(let band=0;band<rainBands.length;band++){
+            const list=rainBands[band],rgb=rainRGB[band];
+            const lineWeight=Math.max(band>=4?.97:.81,tree*(band>=4?.00215:.00162));
+            const strength=fade*(.62+.09*band)*lineWeight*(1-.22*smooth(.24,1,t));
+            for(let n=0;n<list.length;n+=stride){
                 const p=list[n], age=(t-p.start)*p.rate;
                 if(age<=0 || age>1+p.bounceTime+.12)continue;
                 const land=age>=1;
                 const fallY=land?1:age*(.38+.62*age);
-                const area=fallY<.13?0:fallY<.48?1:2;
-                if(area!==zone)continue;
-                // 随着旋转投影流束，微小偏航让同一角度的细丝有厚度。
                 const sx=p.dx*ca-p.dz*sa, sz=p.dx*sa+p.dz*ca;
                 const twist=p.bend*fallY*(1-.5*fallY);
                 const vx=sx-sz*twist,vz=sz+sx*twist;
-                if((vz>=0?1:0)!==depth)continue;
+                const weight=strength*.92*(vz>=0?1:.46)*(fallY<.13?.25:fallY<.48?.78:1.18);
                 let y=fallY, tailY, r, tailR;
                 if(land){
                   const delta=age-1, bounce=Math.min(1,delta/p.bounceTime);
@@ -2127,22 +2248,11 @@ Legal Terms
                 }
                 const z=r*vz,zt=tailR*vz;
                 const k=1/(1-.21*z), k0=1/(1-.21*zt);
-                ctx.moveTo(center+tree*tailR*vx*k0,base+tree*((tailY-.55)*k0-.45+zt*pitch));
-                ctx.lineTo(center+tree*r*vx*k,base+tree*((y-.55)*k-.45+z*pitch));
-                count++;
-              }
-              if(count){
-                ctx.globalAlpha=Math.min(1,fade*(depth?1:.46)*[.25,.78,1.18][zone]*(.62+.09*band));
-                ctx.stroke();
-              }
+                rainLight.line(center+tree*tailR*vx*k0,base+tree*((tailY-.55)*k0-.45+zt*pitch),
+                   center+tree*r*vx*k,base+tree*((y-.55)*k-.45+z*pitch),weight,rgb[0],rgb[1],rgb[2]);
             }
           }
-        }
-        const flash=Math.exp(-t*13);
-        if(flash>.02){
-          const apex=projectPoint(0,0,0);
-          glow(sprites[0],apex.x,apex.y,tree*(.055+.022*flash),flash);
-          gleam(apex.x,apex.y,tree*.032,flash);
+
         }
         ctx.restore();
       }
@@ -2289,10 +2399,14 @@ Legal Terms
         ctx.restore();
       }
 
+      // 收紧最后一匝，保留冲向树尖的速度。光头、金线和松针上的反光共用同一进度。
+      function climbProgress(f) {
+        return .70*smooth(0,1,f)+.30*f-.64*f**8*(1-f);
+      }
       function cometAt(t,index,solo,angle) {
         const a0=solo?SHOW.spiral:SHOW.launch, a1=solo?SHOW.star:SHOW.crown;
         const fraction=clamp01((t-a0)/(a1-a0));
-        const u=.70*smooth(0,1,fraction)+.30*fraction;
+        const u=solo ? climbProgress(fraction) : .70*smooth(0,1,fraction)+.30*fraction;
         const r=(solo ? .45 : Math.min(.57,.465*width/tree))*(1-u)**.90;
         const a=solo ? -1.1+TAU*(3.12*u+.024*Math.sin(9*u)) : angle+index*TAU/3+TAU*2.18*u;
         if(solo)return projectPoint(r*Math.cos(a),1-u,r*Math.sin(a));
@@ -2302,18 +2416,19 @@ Legal Terms
       }
       function comet(time,index,solo,angle) {
         const start=solo?SHOW.spiral:SHOW.launch, end=solo?SHOW.star:SHOW.crown;
-        if(time>end+.07 || (solo && time<start))return;
+        if(time>end+(solo ? .39 : .07) || (solo && time<start))return;
+        const fade=solo ? 1-smooth(end,end+.39,time) : 1;
         const tint=solo?0:[0,2,4][index], q=cometAt(time,index,solo,angle), n=30;
         let last=q;
         for(let j=1;j<=n;j++){
           const prev=cometAt(Math.max(start,time-j*.013),index,solo,angle);
           const life=1-j/n;
           ctx.lineWidth=Math.max(.7,.006*tree*life);
-          ctx.globalAlpha=life*.7;ctx.strokeStyle=colors[tint];
+          ctx.globalAlpha=life*.7*fade;ctx.strokeStyle=colors[tint];
           ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(prev.x,prev.y);ctx.stroke();last=prev;
         }
-        glow(sprites[tint],q.x,q.y,tree*.032,.93);
-        gleam(q.x,q.y,tree*.010,.72);
+        glow(sprites[tint],q.x,q.y,tree*.032,.93*fade);
+        gleam(q.x,q.y,tree*.010,.72*fade);
         if(!solo && time<1.6)haze(q.x,base+(q.y-base)*.06,tree*.10,tree*.016,'222,193,182',.22*(1-smooth(.2,1.6,time)));
       }
       function drawThread(u,world,fade) {
@@ -2330,89 +2445,101 @@ Legal Terms
           ctx.fillRect(q.x,q.y,r,r);
         }
       }
-      // 外扩的银色粒子波：靠近树顶的薄雾掠过前方，两翼向远景上方翻起。
-      const silverRandom=seededRandom(38721);
-      for(let i=0;i<crownRing.length;i++){
-        const p=crownRing[i];
-        p.side=i%2?1:-1;
-        p.route=(i%17)/17;
-        p.position=silverRandom();
-        p.speed=.79+.23*silverRandom();
-        p.phase=TAU*silverRandom();
-        p.fuzz=(silverRandom()+silverRandom()+silverRandom()-1.5);
-        p.tail=.014+.059*silverRandom()**1.55;
-        p.tint=i%3;
-      }
-      const streakLevels=9;
-      const waveHeads=new Int32Array(3*streakLevels);
-      const waveNext=new Int32Array(crownRing.length);
-      const waveVertices=new Float32Array(crownRing.length*4);
-      const silverPalette=['#dae6f8','#f7f4ef','#b9d2e5'];
-      function apexWave(time) {
-        const t=time-SHOW.star;
-        if(t<=0 || t>=3.7)return;
-        const apex=projectPoint(0,0,0);
-        const open=1-Math.exp(-2.05*t);
-        const crest=smooth(0,.46,t)*(1-smooth(1.65,3.68,t));
-        const edge=Math.max(tree*.84,width*.52);
-        const span=edge*(.01+1.51*open);
-        const lift=tree*open;
-        const floor=apex.y+lift*(.135+.018*Math.sin(t*1.7));
-        const ripples=c=>.010*Math.sin(c*10.5-1.8*t)+.007*Math.sin(c*18.2+1.43*t);
-        const arch=c=>floor+lift*(-.285*c*c-.027*c+ripples(c));
-        waveHeads.fill(-1);
-        for(let i=0;i<crownRing.length;i++){
-          const p=crownRing[i];
-          const local=t-.24*p.offset;
-          if(local<=0)continue;
-          const birth=smooth(0,.22,local);
-          const travel=1-Math.exp(-2.05*local*p.speed);
-          const loc=p.side*p.position*(.016+1.51*travel);
-          const ab=Math.abs(loc);
-          const x=apex.x+edge*loc;
-          if(x< -tree*.13 || x>width+tree*.13)continue;
-          const coil=Math.sin(TAU*p.route+loc*12.5-p.side*t*2.65);
-          const fluff=(.015+.061*ab**1.7)*(.84+.17*Math.sin(loc*15+p.side*t));
-          const y=arch(loc)+lift*(fluff*(p.fuzz+coil*.78)+.008*Math.sin(6.2*loc+p.phase));
-          const tail=tree*p.tail*(.32+ab*1.2)*birth*open;
-          const dx=p.side*tail;
-          const slope=lift/edge*(-.57*loc-.027+.080*Math.cos(loc*10.5-1.8*t));
-          const shimmer=.78+.22*Math.sin(p.phase+t*3.5);
-          const alpha=crest*birth*(.45+.55*p.light)*shimmer*(.68+.29*ab);
-          const level=Math.min(streakLevels,Math.round(streakLevels*alpha));
-          if(!level)continue;
-          const band=p.tint*streakLevels+level-1;
-          waveNext[i]=waveHeads[band];waveHeads[band]=i;
-          const j=i*4;
-          waveVertices[j]=x-dx; waveVertices[j+1]=y-dx*slope-lift*p.fuzz*.008;
-          waveVertices[j+2]=x; waveVertices[j+3]=y;
-        }
-        ctx.save();ctx.globalCompositeOperation='lighter';ctx.lineCap='round';
-        // 先给稀薄的雾打底，近处密集的细银丝再画在上面。
-        const segmentLimit=lowDetail?9:13;
-        for(let j=0;j<=segmentLimit;j++){
-          const c=-1+2*j/segmentLimit;
-          const x=apex.x+c*span;
-          if(x< -tree*.12 || x>width+tree*.12)continue;
-          const rel=c*span/edge;
-          const rx=span*2.2/segmentLimit, ry=lift*(.014+.045*Math.abs(rel)**1.6);
-          if(rx<1||ry<.5)continue;
-          ctx.globalAlpha=crest*(.09+.055*Math.abs(rel));
-          ctx.drawImage(mistTiles[1],x-rx,arch(rel)-ry,rx*2,ry*2);
-        }
-        ctx.lineWidth=Math.max(.48,tree*.00167);
-        for(let band=0;band<waveHeads.length;band++){
-          if(waveHeads[band]===-1)continue;
-          ctx.strokeStyle=silverPalette[Math.floor(band/streakLevels)];
-          ctx.globalAlpha=.94*(1+band%streakLevels)/streakLevels;
-          ctx.beginPath();
-          for(let i=waveHeads[band];i!==-1;i=waveNext[i]){
-            const j=i*4;
-            ctx.moveTo(waveVertices[j],waveVertices[j+1]);ctx.lineTo(waveVertices[j+2],waveVertices[j+3]);
+      const pearl=makeGlow('213,233,255'), ice=makeGlow('117,177,253');
+      const head={}, tail={}, middle={};
+      // 从同一粒子在不同时间的投影算出拖尾，让弧光跟着粒子掠过镜头。
+      const arcHz=32, arcSamples=74;
+      const arcs=new Float32Array(spray.length*arcSamples*3);
+      let prepared=0;
+      function prepareArcs(count){
+        const stop=Math.min(spray.length,prepared+count);
+        for(;prepared<stop;prepared++){
+          const p=spray[prepared];
+          let i=prepared*arcSamples*3;
+          for(let j=0;j<arcSamples;j++){
+            const t=j/arcHz;
+            const r=p.speed*(1.53*(1-Math.exp(-1.58*t))+.18*t);
+            const a=p.a+.12*(1-Math.exp(-4.1*t))+p.swirl*(.15*(1-Math.exp(-2*t))+.68*t)+.16*p.drift*r;
+            const side=Math.cos(a),depth=Math.sin(a),z=r*depth,k=1/(1-.14*z);
+            const flutter=.004*Math.sin(6*a-3*t)+.002*Math.sin(13*a-4*t);
+            arcs[i++]=side*r*k;
+            arcs[i++]=(.233*z-.048*r*r+r*(p.rise+flutter-.012*side))*k+(p.fleck?.048:.009)*t*t;
+            arcs[i++]=depth;
           }
-          ctx.stroke();
         }
-        ctx.restore();
+      }
+      function traceSpark(pos,p,t,span) {
+        const v=t*arcHz, j=v|0, f=v-j, i=(p.index*arcSamples+j)*3;
+        pos.x=span*lerp(arcs[i],arcs[i+3],f);
+        pos.y=tree*lerp(arcs[i+1],arcs[i+4],f);
+        pos.z=lerp(arcs[i+2],arcs[i+5],f);
+      }
+      function drawSpray(time,origin) {
+        const t=time-SHOW.star;
+        if(t<-.34 || t>=2.33)return;
+        const q=cometAt(Math.min(time,SHOW.star),0,true,origin);
+        const heat=.88*smooth(-.32,0,t)*Math.exp(-Math.max(0,t)*5.5);
+        const core=smooth(-.21,0,t)*(1-smooth(.95,2.32,t));
+        glow(sprites[0],q.x,q.y,tree*(.039+.083*heat),.65*heat);
+        glow(pearl,q.x,q.y,tree*(.038+.028*heat),.66*core);
+        if(t>0){
+          const afterglow=smooth(0,.30,t)*(1-smooth(.6,1.9,t));
+          glow(ice,q.x,q.y,tree*.128,.28*afterglow);
+          gleam(q.x,q.y,tree*(.036+.006*Math.sin(5*t)),.94*afterglow);
+        }
+        gleam(q.x,q.y,tree*(.016+.046*heat),core);
+        if(t<=0)return;
+        if(prepared<spray.length)prepareArcs(spray.length);
+        const span=Math.max(tree*.54,width*.52);
+        const cooling=smooth(.095,.42,t);
+        // 横屏同样多的火星要照亮更长的弧，补偿疏密差异。
+        const exposure=1+.47*smooth(.95,2.15,width/tree);
+        const red=255-44*cooling,green=202+32*cooling,blue=130+125*cooling;
+        const field=haloLight;
+        const y0=Math.max(0,Math.floor(q.y-tree*(.52-.43*smooth(.43,.94,t))));
+        const bandHeight=Math.min(height-y0,q.y+tree*(.24+.43*smooth(.08,1.18,t))-y0);
+        field.begin(0,y0,haloScale,bandHeight);
+        haloMist.begin(0,y0,haloScale/10,bandHeight);
+        haloDust.begin(0,y0,haloScale/3.4,bandHeight);
+        for(const p of spray) {
+          const age=t-p.release;
+          if(age<=0 || age>=p.life)continue;
+          traceSpark(head,p,age,span);
+          const x=q.x+head.x, y=q.y+head.y;
+          if(x<-span*.22 || x>width+span*.22 || y<-tree*.12)continue;
+          const front=smooth(-.68,.6,head.z);
+          const life=1-smooth(.41+.13*front,1,age/p.life);
+          const view=front+(1-front)*.72*(1-smooth(.15,.72,age));
+          const shine=.68+.32*Math.sin(p.phase+age*9);
+          const radiance=(.041+.544*smooth(.029,.40,age)+.415*smooth(.35,.80,age))*smooth(0,.052,age);
+          const energy=exposure*(1+.15*(1-smooth(.96,1.7,width/tree)))*(1+.34*(1-front))*(1+.18*(1-smooth(.23,.54,age)));
+          const light=Math.min(1,(.33+.67*p.light)*view*life*shine*radiance*energy);
+          if(light<.005)continue;
+          const size=Math.max(.62,tree*(p.grain===0 ? .00174 : .00123));
+          const dt=Math.min(age*.77,p.tail*(1-.70*smooth(.63,1.6,age)));
+          traceSpark(tail,p,age-dt,span);
+          const w=size*light*(p.silk ? .62 : .91);
+          const tx=q.x+tail.x,ty=q.y+tail.y;
+          if(p.silk && dt>.054){
+            traceSpark(middle,p,age-dt*.5,span);
+            const mx=q.x+middle.x,my=q.y+middle.y;
+            field.line(tx,ty,mx,my,w,red,green,blue);
+            field.line(mx,my,x,y,w,red,green,blue);
+          }else if(p.fleck)field.line(tx,ty,x,y,w,255,227,176);
+          else field.line(tx,ty,x,y,w,red,green,blue);
+          if(p.grain===0 || p.grain===2){
+            haloMist.spot(x,y,tree*(.03+.047*p.light),light*.090,117,177,253);
+          }
+          if(!p.silk || p.grain===0){
+            const glint=.4+.6*shine**4;
+            haloDust.spot(x,y,tree*(.009+.015*p.light),light*glint*.71,
+              p.fleck ? 255 : 213,p.fleck ? 224 : 233,p.fleck ? 183 : 255);
+            const dot=size*(p.fleck ? 1.85 : 1.45);
+            field.dot(x,y,dot*dot*Math.min(1,1.58*light),255,250,240);
+            if(p.fleck && p.light>.82)gleam(x,y,tree*.013*glint,light*glint);
+          }
+        }
+        haloMist.finish();haloDust.finish();field.finish();
       }
       // 实时投影同一组粒子轨道。倒放、重播和切换画幅时都不需要重建火花池。
       const drawMotionEffects = (() => {
@@ -2450,9 +2577,9 @@ Legal Terms
               ctx.fillRect(x,y,size*1.45,size);
             }
           }
-          if (t > end) return;
+          if (t > end+(solo ? .34 : 0)) return;
           const outline = cometAt(t,cometIndex,solo,origin);
-          const headStrength = smooth(start,start+.32,t);
+          const headStrength = smooth(start,start+.32,t)*(1-smooth(end,end+.34,t));
           glow(sprites[colorIndex],outline.x,outline.y,tree*(solo?.051:.042),.56*headStrength);
           // 延长尾迹，但保留暗侧，绕到树背面时自然减弱。
           const startTail = Math.max(start,t-(solo? .92:.78));
@@ -2471,88 +2598,25 @@ Legal Terms
         }
 
 
-        // 一颗彗星在树尖分成两层花火。每一束喷出的碎星共享方向，
-        // 离开同一个爆点后减速，尾部随重力弯落，并在约两秒内自行熄灭。
-        const crownRays=[];
-        const rayColors=['#fff1d2','#ffd28c','#e5f2ff'];
-        for(let shell=0;shell<2;shell++){
-          const branches=shell===0?43:27;
-          for(let limb=0;limb<branches;limb++){
-            const axis=(limb+pick(-.21,.21))*TAU/branches+.12*shell;
-            const speed=(shell===0? .32 : .21)*pick(.86,1.14);
-            const birth=shell===0?pick(0,.035):pick(.085,.135);
-            for(let bead=0;bead<3;bead++){
-              const a=axis+pick(-.035,.035);
-              const reach=speed*(1-.16*bead);
-              crownRays.push({
-                vx:Math.cos(a)*reach,vy:Math.sin(a)*reach,
-                gravity:pick(.026,.042),drag:pick(2.05,2.95),bend:pick(-.026,.026),
-                delay:birth+bead*.016,life:pick(1.42,2.07)-.12*bead,
-                tint:(limb+bead)%5<2 ? 2 : shell,bead,
-                phase:pick(0,TAU),grain:pick(.75,1.28)
-              });
-            }
-          }
-        }
-        function starBurst(time) {
-          const t=time-SHOW.star;
-          if(t<0 || t>2.34)return;
-          const apex=projectPoint(0,0,0);
-          // 为横屏保留树尖上方的空间，花火的下半圈仍可沿着枝条垂落。
-          const upperRoom=Math.max(.36,Math.min(1,(apex.y-7)/(tree*.355)));
-          const core=Math.exp(-t*7.0);
-          if(core>.005){
-            glow(sprites[0],apex.x,apex.y,tree*(.073+.087*core),.90*core);
-            gleam(apex.x,apex.y,tree*(.026+.038*core),.91*core);
-          }
-          const lift=v=>v<0 ? v*upperRoom : v*.93;
-          ctx.lineCap='round';
-          for(const ray of crownRays){
-            const age=t-ray.delay;
-            if(age<=0 || age>=ray.life)continue;
-            const dim=1-smooth(.48,1,age/ray.life);
-            const head=1-Math.exp(-ray.drag*age);
-            const drift=ray.bend*head*head;
-            const x=apex.x+tree*(ray.vx*head+drift);
-            const y=apex.y+tree*(lift(ray.vy)*head+ray.gravity*age*age);
-            const span=(ray.bead===0?.205:.108)*(.94+.12*Math.cos(ray.phase));
-            const tailAge=Math.max(0,age-span),midAge=(tailAge+age)*.5;
-            const tail=1-Math.exp(-ray.drag*tailAge);
-            const mid=1-Math.exp(-ray.drag*midAge);
-            const tailX=apex.x+tree*(ray.vx*tail+ray.bend*tail*tail);
-            const tailY=apex.y+tree*(lift(ray.vy)*tail+ray.gravity*tailAge*tailAge);
-            const midX=apex.x+tree*(ray.vx*mid+ray.bend*mid*mid);
-            const midY=apex.y+tree*(lift(ray.vy)*mid+ray.gravity*midAge*midAge);
-            const glitter=.68+.32*Math.sin(age*13+ray.phase)**2;
-            ctx.strokeStyle=rayColors[ray.tint];
-            ctx.globalAlpha=(ray.bead===0?.73:.38)*dim*glitter*ray.grain;
-            ctx.lineWidth=Math.max(.58,tree*(ray.bead===0?.0025:.0015)*ray.grain);
-            ctx.beginPath();ctx.moveTo(tailX,tailY);ctx.quadraticCurveTo(midX,midY,x,y);ctx.stroke();
-            if(ray.bead===0){
-              glow(sprites[ray.tint===2?4:0],x,y,tree*.015*ray.grain,dim*glitter*.72);
-              ctx.fillStyle='#fffaed';ctx.globalAlpha=.92*dim*glitter;
-              const size=Math.max(.7,tree*.0024*ray.grain);
-              ctx.fillRect(x-size*.5,y-size*.5,size,size);
-            }
-          }
-        }
-
         return function drawMotionEffects(time, origin) {
           if(time < SHOW.launch || time > SHOW.star+2.34) return;
           ctx.save();
           ctx.globalCompositeOperation='lighter';
           for(let i=0; i<3; i++) cometWake(time,i,false,origin);
           cometWake(time,0,true,origin);
-          starBurst(time);
+          drawSpray(time,origin);
           ctx.restore();
         };
       })();
 
       function draw(time,world,turn,tilt,layout,origin) {
         const {mix,cardWidth,cardHeight,cardGap}=layout;
+        if(prepared<spray.length && time<SHOW.star)prepareArcs(20);
         const label=place(mix,cardWidth,cardHeight,cardGap,layout.steadyCamera?-1:time,layout.pan || 0);
         sa=Math.sin(turn);ca=Math.cos(turn);pitch=.105+tilt;
-        ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.drawImage(sky,0,0);
+        ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;
+        ctx.globalCompositeOperation='source-over';
+        ctx.drawImage(sky,0,0);
         ctx.setTransform(ratio,0,0,ratio,0,0);
         const aurora=smooth(SHOW.aurora,SHOW.aurora+3.2,time);
         drawAurora(world,aurora,turn);
@@ -2569,9 +2633,8 @@ Legal Terms
         drawLiftGrains(time,origin);
         drawNeedles(time,world,rise,veil);
         const spiralFraction=clamp01((time-SHOW.spiral)/(SHOW.star-SHOW.spiral));
-        drawThread(.70*smooth(0,1,spiralFraction)+.30*spiralFraction,world,1-smooth(SHOW.star,SHOW.star+.64,time));
+        drawThread(climbProgress(spiralFraction),world,1-smooth(SHOW.star,SHOW.star+.64,time));
         drawBulbs(veil,world,true);
-        goldenFall(time);
         flightRibbons(time,origin,true);
         if(time>=SHOW.launch && time<SHOW.crown+.07){
           const angle=origin;
@@ -2579,8 +2642,6 @@ Legal Terms
         }
         comet(time,0,true,origin);
         drawMotionEffects(time, origin);
-        // 银色余波稍晚掠过，两层刚展开的花火能先被看清。
-        apexWave(SHOW.star+(time-SHOW.star-.16)*1.52);
         ctx.globalCompositeOperation='source-over';snowLayer(world,aurora,true,turn);ctx.globalAlpha=1;
         return label;
       }
@@ -2594,10 +2655,68 @@ Legal Terms
     const cardWrapper = document.getElementById('cardWrapper');
     const replayFireworksBtn = document.getElementById('replayFireworksBtn');
     const replayShowBtn = document.getElementById('replayShowBtn');
-    const winter = createWinterScene(stage, (w,h) => Object.assign(document.createElement('canvas'),{width:w,height:h}));
+    // 可见画布只接收完整的一帧。尺寸变更、重建和全部加色绘制都在离屏完成。
+    function makeSurface(w,h){
+      const tile=Object.assign(document.createElement('canvas'),{width:w,height:h});
+      tile.getContext('2d',{willReadFrequently:true});
+      return tile;
+    }
+    const back=document.createElement('canvas');
+    const backCtx=back.getContext('2d',{alpha:false,willReadFrequently:true});
+    // 显示层同样采用不透明的同步 2D 表面。浏览器可据此优先用软件绘制。
+    const screenCtx=stage.getContext('2d',{alpha:false,willReadFrequently:true,desynchronized:false});
+    const winter=createWinterScene(back,makeSurface);
+    const probe=makeSurface(24,24);
+    const probeCtx=probe.getContext('2d',{willReadFrequently:true});
+    let willRebuild=false,invalidFrames=0,displayTime=-1;
+    let previousMean=-1;
+    function recoverFrame(){
+      // 单帧异常时上一帧保持可见；连续异常才重建，限制反复分配大画布。
+      if(++invalidFrames===2 || invalidFrames%60===0)willRebuild=true;
+    }
+    function present(){
+      if(backCtx.isContextLost?.() || screenCtx.isContextLost?.())return;
+      // 只采样夜景的亮度分布，保留星芒和局部亮点。避免每帧读回整张画布。
+      if(!probeCtx.isContextLost?.()){
+        probeCtx.globalCompositeOperation='source-over';
+        probeCtx.imageSmoothingEnabled=false;
+        probeCtx.drawImage(back,0,0,24,24);
+        const d=probeCtx.getImageData(0,0,24,24).data;
+        let bright=0, night=0, lit=0, row=0, stripes=0,total=0;
+        for(let i=0;i<d.length;i+=4){
+          const v=d[i]+d[i+1]+d[i+2];
+          total+=v;
+          if(v>645){bright++;row++;}
+          if(v>12 && v<240)night++;
+          if(v>60)lit++;
+          if((i+4)%96===0){if(row>=21)stripes++;row=0;}
+        }
+        const mean=total/(24*24*3);
+        const adjacent=displayTime>=0 && time>=displayTime && time-displayTime<.13;
+        if(bright>64 || stripes>=2 || night<84 || lit<6 ||
+           (adjacent && previousMean>=0 && mean>previousMean+32)){
+          recoverFrame();
+          return;
+        }
+        previousMean=mean;
+        displayTime=time;
+      }
+      invalidFrames=0;
+      if(stage.width!==back.width)stage.width=back.width;
+      if(stage.height!==back.height)stage.height=back.height;
+      screenCtx.globalCompositeOperation='source-over';
+      screenCtx.globalAlpha=1;
+      screenCtx.drawImage(back,0,0);
+    }
+    back.addEventListener('contextrestored',()=>{willRebuild=true;lastFrame=null;});
+    stage.addEventListener('contextrestored',()=>{
+      lastFrame=null;
+      if(!backCtx.isContextLost?.())present();
+    });
+
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let showPhase='idle', time=-1, world=0, turn=.19, tilt=0, tiltGoal=0, speed=.34, direction=1, origin=0;
-    let pan=0, panGoal=0, frameCost=8, frameInterval=1000/60;
+    let pan=0, panGoal=0;
     let staticGreeting=false;
     // 只有明确选择直接看祝福才跳过剧情。系统减少动态时保留剧情顺序并减轻镜头运动。
     const limitMotion=()=>staticGreeting || (reducedMotion.matches && showPhase==='idle');
@@ -2606,8 +2725,8 @@ Legal Terms
     let layout={ mix:0, cardWidth:0, cardHeight:0, cardGap:0 };
     let scheduledTimers=[];
 
-    const fwCanvas = document.getElementById('fireworkCanvas');
-    const fwCtx = fwCanvas.getContext('2d');
+    // 烟花和树同帧合成，避免切换全屏透明画布时短暂露出未绘制的图层。
+    const fwCtx=backCtx;
     let fwWidth = 0;
     let fwHeight = 0;
     const fwRockets = [];
@@ -2620,16 +2739,6 @@ Legal Terms
       ['#ff8fab', '#ffc2d1', '#ffe5ec'],
       ['#c77dff', '#e0aaff', '#ffd166']
     ];
-
-    function resizeFireworkCanvas() {
-      const fwDpr = Math.min(window.devicePixelRatio || 1, 2);
-      fwWidth = window.innerWidth;
-      fwHeight = window.innerHeight;
-      fwCanvas.width = Math.floor(fwWidth * fwDpr);
-      fwCanvas.height = Math.floor(fwHeight * fwDpr);
-      fwCtx.setTransform(fwDpr, 0, 0, fwDpr, 0, 0);
-    }
-    resizeFireworkCanvas();
 
     function createClassicBurst(x, y, power = 1.0) {
       const palette = CLASSIC_FW_PALETTES[Math.floor(Math.random() * CLASSIC_FW_PALETTES.length)];
@@ -2742,8 +2851,10 @@ Legal Terms
       fireworkStepRemainder = Math.max(0, fireworkStepRemainder - steps);
       for (let tick = 0; tick < steps; tick++) stepClassicFireworks();
 
-      fwCtx.clearRect(0, 0, fwWidth, fwHeight);
       fwCtx.save();
+      fwCtx.setTransform(back.width/fwWidth,0,0,back.height/fwHeight,0,0);
+      fwCtx.globalAlpha=1;
+      fwCtx.globalCompositeOperation='source-over';
       for (const rocket of fwRockets) {
         fwCtx.fillStyle = rocket.color;
         for (let i = 0; i < rocket.trail.length; i++) {
@@ -2801,7 +2912,6 @@ Legal Terms
       scheduledTimers.forEach(clearTimeout);
       scheduledTimers=[];
       fwRockets.length=0;fwSparks.length=0;
-      fwCtx.clearRect(0,0,fwWidth,fwHeight);
     }
     function measureCard() {
       const cardStyle=getComputedStyle(cardWrapper);
@@ -2811,12 +2921,16 @@ Legal Terms
       layout.cardHeight=mobile ? Math.min(window.innerHeight*.37,310) : cardWrapper.offsetHeight;
       layout.cardGap=parseFloat(mobile ? cardStyle.bottom : cardStyle.right) || 16;
     }
-    function fitScene() {
-      winter.resize(stage.clientWidth,stage.clientHeight,window.devicePixelRatio);
-      resizeFireworkCanvas();measureCard();
+    let fittedDpr=0;
+    function fitScene(force=false) {
+      const w=stage.clientWidth,h=stage.clientHeight,dpr=window.devicePixelRatio||1;
+      if(!w || !h || (!force && w===fwWidth && h===fwHeight && dpr===fittedDpr))return;
+      winter.resize(w,h,dpr);
+      fwWidth=w;fwHeight=h;fittedDpr=dpr;
+      measureCard();
     }
     function startShow(options={}) {
-      firstBurstPlayed = false;
+      firstBurstPlayed = false;displayTime=-1;previousMean=-1;
       staticGreeting=options.skip===true;
       stopFireworks();resetWrittenText();
       origin=world*.55;turn=.19;
@@ -2886,26 +3000,24 @@ Legal Terms
         if(x!==lastCaptionX){cinemaTitle.style.setProperty('--cx',x);lastCaptionX=x;}
         if(y!==lastCaptionY){cinemaTitle.style.setProperty('--cy',y);lastCaptionY=y;}
       }
-      if(fwRockets.length || fwSparks.length || fireworkSurfaceUsed) {
-        fireworkSurfaceUsed=Boolean(fwRockets.length || fwSparks.length);
-        renderClassicFireworks(dt);
-      }
+      if(fwRockets.length || fwSparks.length)renderClassicFireworks(dt);
+      present();
     }
-    let fireworkSurfaceUsed=false;
     function animate(now) {
       frameId=0;
       if(document.hidden){lastFrame=null;return;}
-      // 根据本机实际绘制耗时调整刷新间隔，动画始终按秒推进。
-      if(lastFrame===null || now-lastFrame>=frameInterval-1.2){
-        // 主线程长时间阻塞后最多推进一小段，避免单帧越过整个成树过程。
-        const dt=lastFrame===null ? 0 : Math.min(.12,Math.max(0,(now-lastFrame)/1000));
-        lastFrame=now;
-        const began=performance.now();paint(dt);
-        frameCost=lerp(frameCost,performance.now()-began,.10);
-        if(frameCost>16)frameInterval=1000/30;
-        else if(frameCost<11)frameInterval=1000/60;
+      // 以浏览器的呈现时钟推进。绘制慢一帧时不再切档并跳过后续整帧。
+      const dt=lastFrame===null ? 0 : Math.max(0,Math.min(.10,(now-lastFrame)*.001));
+      lastFrame=now;
+      try {
+        if(willRebuild){fitScene(true);willRebuild=false;}
+        if(fwWidth && fwHeight && !backCtx.isContextLost?.())paint(dt);
+      }catch(error){
+        if(error.name!=='InvalidStateError')throw error;
+        recoverFrame();
+      }finally{
+        if(!document.hidden)frameId=requestAnimationFrame(animate);
       }
-      frameId=requestAnimationFrame(animate);
     }
     let activePointer=null;
     function isControl(target) {
@@ -3002,8 +3114,9 @@ Legal Terms
         direction=e.key==='ArrowLeft'?-1:1;turn+=.13*direction;speed=.23*direction;
       }
     });
-    replayFireworksBtn.addEventListener('click',()=>{unlockAndPlayMusic();launchFireworkShow();});
-    replayShowBtn.addEventListener('click',()=>{startShow();track.currentTime=0;unlockAndPlayMusic();});
+    // 重播只重置画面，音乐沿用当前进度和播放状态。
+    replayFireworksBtn.addEventListener('click', launchFireworkShow);
+    replayShowBtn.addEventListener('click', () => startShow());
 
     const settingsBtn = document.getElementById('settingsBtn');
     const settingsModal = document.getElementById('settingsModal');
@@ -3130,8 +3243,15 @@ Legal Terms
       if(frameId)cancelAnimationFrame(frameId);frameId=0;lastFrame=null;
       if(!document.hidden)frameId=requestAnimationFrame(animate);
     });
-    window.addEventListener('resize',fitScene);
-    fitScene();frameId=requestAnimationFrame(animate);
+    // 手机地址栏滑动常产生一串连续 resize，等尺寸稳定后只重建一次画布。
+    let fitTimer;
+    window.addEventListener('resize',()=>{
+      clearTimeout(fitTimer);
+      fitTimer=setTimeout(()=>{fitScene();},110);
+    });
+    fitScene();
+    if(fwWidth && fwHeight)paint(0);
+    frameId=requestAnimationFrame(animate);
   </script>
 </body>
 </html>
